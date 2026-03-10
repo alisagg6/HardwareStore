@@ -1,0 +1,234 @@
+﻿<Window x:Class="HardwareStore.Windows.UserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Информация о пользователе" 
+        Height="500" Width="400"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="#2C3E50"
+                CornerRadius="10"
+                Padding="15"
+                Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="👤" 
+                          FontSize="24" 
+                          Foreground="White"
+                          Margin="0,0,10,0"/>
+                <TextBlock x:Name="TitleText" 
+                           Text="Информация о пользователе" 
+                           FontSize="18" 
+                           FontWeight="Bold"
+                           Foreground="White"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Информация о пользователе -->
+        <ScrollViewer Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+
+                <!-- Аватар -->
+                <Border Width="100" Height="100"
+                        Background="#3498DB"
+                        CornerRadius="50"
+                        Margin="0,0,0,20"
+                        HorizontalAlignment="Center">
+                    <TextBlock x:Name="AvatarText" 
+                              Text="👤" 
+                              FontSize="48"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Email -->
+                <Border Background="#F8F9FA"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" 
+                                   Text="📧" 
+                                   FontSize="16" 
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Email" 
+                                      FontSize="11" 
+                                      Foreground="#7F8C8D"/>
+                            <TextBlock x:Name="EmailText" 
+                                      FontSize="14" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#2C3E50"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Имя и фамилия -->
+                <Border Background="#F8F9FA"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" 
+                                   Text="👤" 
+                                   FontSize="16" 
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Имя" 
+                                      FontSize="11" 
+                                      Foreground="#7F8C8D"/>
+                            <TextBlock x:Name="FirstNameText" 
+                                      FontSize="14" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#2C3E50"
+                                      Margin="0,0,0,5"/>
+                            <TextBlock Text="Фамилия" 
+                                      FontSize="11" 
+                                      Foreground="#7F8C8D"/>
+                            <TextBlock x:Name="LastNameText" 
+                                      FontSize="14" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#2C3E50"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Телефон -->
+                <Border Background="#F8F9FA"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" 
+                                   Text="📞" 
+                                   FontSize="16" 
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Телефон" 
+                                      FontSize="11" 
+                                      Foreground="#7F8C8D"/>
+                            <TextBlock x:Name="PhoneText" 
+                                      FontSize="14" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#2C3E50"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Роль -->
+                <Border Background="#F8F9FA"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" 
+                                   Text="⚙️" 
+                                   FontSize="16" 
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Роль" 
+                                      FontSize="11" 
+                                      Foreground="#7F8C8D"/>
+                            <TextBlock x:Name="RoleText" 
+                                      FontSize="14" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#2C3E50"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Дата регистрации -->
+                <Border Background="#F8F9FA"
+                        CornerRadius="8"
+                        Padding="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" 
+                                   Text="📅" 
+                                   FontSize="16" 
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Дата регистрации" 
+                                      FontSize="11" 
+                                      Foreground="#7F8C8D"/>
+                            <TextBlock x:Name="RegistrationDateText" 
+                                      FontSize="14" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#2C3E50"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка закрытия -->
+        <Button Grid.Row="2"
+                Content="Закрыть"
+                Height="40"
+                Width="100"
+                Background="#3498DB"
+                Foreground="White"
+                FontSize="14"
+                FontWeight="SemiBold"
+                BorderThickness="0"
+                Cursor="Hand"
+                Margin="0,20,0,0"
+                HorizontalAlignment="Right"
+                Click="CloseButton_Click">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" 
+                            CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    </Grid>
+</Window>

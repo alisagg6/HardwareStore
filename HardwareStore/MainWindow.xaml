@@ -1,0 +1,198 @@
+﻿<Window x:Class="HardwareStore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Магазин бытовой техники - TechStore" 
+        Height="750" Width="1300"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized">
+
+    <Window.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Width" Value="130"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Opacity" Value="0.85"/>
+                                <Setter TargetName="Border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="10" Opacity="0.3" ShadowDepth="2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SmallButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="70"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" 
+                Background="#2C3E50"
+                Padding="20,10"
+                BorderBrush="#34495E"
+                BorderThickness="0,0,0,2">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Логотип и название магазина -->
+                <StackPanel Grid.Column="0" 
+                           Orientation="Horizontal" 
+                           VerticalAlignment="Center">
+                    <Border Background="#3498DB" 
+                            CornerRadius="10"
+                            Width="45" Height="45"
+                            Margin="0,0,15,0">
+                        <TextBlock Text="🔧" 
+                                  FontSize="26" 
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="TECHSTORE" 
+                                  FontSize="22" 
+                                  FontWeight="Bold" 
+                                  Foreground="White"/>
+                        <TextBlock Text="Магазин бытовой техники" 
+                                  FontSize="11" 
+                                  Foreground="#BDC3C7"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Кнопки навигации -->
+                <StackPanel Grid.Column="1" 
+                           Orientation="Horizontal" 
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center">
+
+                    <Button Content="📦 Товары" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#3498DB"
+                            Click="Products_Click"/>
+
+                    <Button x:Name="CartButton"
+                            Content="🛒 Корзина" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#2ECC71"
+                            Click="Cart_Click"/>
+
+                    <Button x:Name="OrdersButton"
+                            Content="📋 Заказы" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#F39C12"
+                            Click="Orders_Click"/>
+
+                    <Button x:Name="AdminButton" 
+                            Content="⚙️ Администрирование" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Background="#E74C3C"
+                            Visibility="Collapsed"
+                            Click="Admin_Click"/>
+                </StackPanel>
+
+                <!-- Информация о пользователе -->
+                <Border Grid.Column="2" 
+                        Background="#34495E"
+                        CornerRadius="25"
+                        Padding="10,5">
+                    <StackPanel Orientation="Horizontal" 
+                               VerticalAlignment="Center">
+
+                        <!-- Аватар пользователя -->
+                        <Border Width="40" Height="40"
+                                Background="#3498DB"
+                                CornerRadius="20"
+                                Margin="0,0,10,0">
+                            <TextBlock x:Name="UserAvatarText" 
+                                      Text="👤" 
+                                      FontSize="22"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="UserInfoText" 
+                                       Text="Гость" 
+                                       Foreground="White" 
+                                       FontWeight="SemiBold"
+                                       FontSize="14"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <Button x:Name="LoginButton" 
+                                        Content="Войти" 
+                                        Style="{StaticResource SmallButtonStyle}"
+                                        Background="#2ECC71"
+                                        Click="Login_Click"/>
+
+                                <Button x:Name="LogoutButton" 
+                                        Content="Выйти" 
+                                        Style="{StaticResource SmallButtonStyle}"
+                                        Background="#E74C3C"
+                                        Visibility="Collapsed"
+                                        Margin="5,0,0,0"
+                                        Click="Logout_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент (Frame для страниц) -->
+        <Frame x:Name="MainFrame" 
+               Grid.Row="1" 
+               NavigationUIVisibility="Hidden"
+               Background="#F5F7FA"/>
+    </Grid>
+</Window>
